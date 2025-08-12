@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LP I - Tabelas Verdade & Leis de De Morgan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "Menlo", "Monaco", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-gray-50 min-h-screen font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b sticky top-0 z-50">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center"
+            >
+              <span class="text-white font-bold text-lg">LP I</span>
+            </div>
+            <div>
+              <h1 class="text-xl font-bold text-gray-800">
+                Tabelas Verdade & Leis de De Morgan
+              </h1>
+              <p class="text-gray-600 text-sm">
+                Lógica de Programação I - 1° Ano Técnico
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-6">
+            <div class="hidden md:flex items-center space-x-3">
+              <span class="text-gray-600 text-sm">Progresso</span>
+              <div class="w-32 bg-gray-200 rounded-full h-2">
+                <div
+                  id="progressBar"
+                  class="bg-emerald-500 h-2 rounded-full transition-all duration-300"
+                  style="width: 8.33%"
+                ></div>
+              </div>
+            </div>
+
+            <div
+              class="flex items-center space-x-2 bg-gray-100 rounded-lg px-3 py-2"
+            >
+              <span id="slideCounter" class="font-medium text-gray-700 text-sm"
+                >1 / 12</span
+              >
+            </div>
+
+            <div class="flex space-x-2">
+              <button
+                id="prevBtn"
+                class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors flex items-center space-x-1"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  ></path>
+                </svg>
+                <span class="hidden sm:inline text-sm">Anterior</span>
+              </button>
+              <button
+                id="nextBtn"
+                class="btn-primary text-white px-4 py-2 rounded-lg flex items-center space-x-1"
+              >
+                <span class="hidden sm:inline text-sm">Próximo</span>
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-8">
+      <!-- Slide 1: Título -->
+      <div class="slide active">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="bg-white rounded-lg shadow-sm p-8">
+            <div
+              class="w-16 h-16 bg-emerald-500 rounded-lg mx-auto mb-6 flex items-center justify-center"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                ></path>
+              </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-800 mb-3">
+              Tabelas Verdade
+            </h1>
+            <h2 class="text-xl text-gray-600 mb-8">& Leis de De Morgan</h2>
+
+            <div class="grid md:grid-cols-3 gap-6 mt-8">
+              <div
+                class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded"
+              >
+                <div
+                  class="w-10 h-10 bg-emerald-500 rounded-lg mx-auto mb-3 flex items-center justify-center"
+                >
+                  <span class="text-white font-bold">1</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-2">Construir</h3>
+                <p class="text-gray-600 text-sm">
+                  Tabelas verdade sistemáticas
+                </p>
+              </div>
+
+              <div
+                class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded"
+              >
+                <div
+                  class="w-10 h-10 bg-emerald-500 rounded-lg mx-auto mb-3 flex items-center justify-center"
+                >
+                  <span class="text-white font-bold">2</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-2">Aplicar</h3>
+                <p class="text-gray-600 text-sm">Leis de De Morgan</p>
+              </div>
+
+              <div
+                class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded"
+              >
+                <div
+                  class="w-10 h-10 bg-emerald-500 rounded-lg mx-auto mb-3 flex items-center justify-center"
+                >
+                  <span class="text-white font-bold">3</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-2">Implementar</h3>
+                <p class="text-gray-600 text-sm">Lógica em Java</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Metodologia -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-lg shadow-sm p-8">
+            <div class="text-center mb-8">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                Metodologia: 5 Passos
+              </h2>
+              <p class="text-gray-600">
+                Abordagem sistemática para construção de tabelas verdade
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div
+                  class="border-l-4 border-emerald-500 p-4 bg-gray-50 rounded"
+                >
+                  <div class="flex items-start space-x-3">
+                    <div
+                      class="w-8 h-8 bg-emerald-500 rounded-lg text-white font-bold flex items-center justify-center text-sm"
+                    >
+                      1
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-800 mb-1">
+                        Identificar Proposições
+                      </h3>
+                      <p class="text-gray-600 text-sm">
+                        Encontre as variáveis simples (p, q, r, ...)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="border-l-4 border-emerald-500 p-4 bg-gray-50 rounded"
+                >
+                  <div class="flex items-start space-x-3">
+                    <div
+                      class="w-8 h-8 bg-emerald-500 rounded-lg text-white font-bold flex items-center justify-center text-sm"
+                    >
+                      2
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-800 mb-1">
+                        Calcular Linhas
+                      </h3>
+                      <p class="text-gray-600 text-sm">
+                        Use a fórmula: 2ⁿ (n = número de proposições)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="border-l-4 border-emerald-500 p-4 bg-gray-50 rounded"
+                >
+                  <div class="flex items-start space-x-3">
+                    <div
+                      class="w-8 h-8 bg-emerald-500 rounded-lg text-white font-bold flex items-center justify-center text-sm"
+                    >
+                      3
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-800 mb-1">
+                        Criar Estrutura
+                      </h3>
+                      <p class="text-gray-600 text-sm">
+                        Monte colunas para proposições e operações
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div
+                  class="border-l-4 border-emerald-500 p-4 bg-gray-50 rounded"
+                >
+                  <div class="flex items-start space-x-3">
+                    <div
+                      class="w-8 h-8 bg-emerald-500 rounded-lg text-white font-bold flex items-center justify-center text-sm"
+                    >
+                      4
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-800 mb-1">
+                        Preencher Valores
+                      </h3>
+                      <p class="text-gray-600 text-sm">
+                        Siga o padrão sistemático V/F
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="border-l-4 border-emerald-500 p-4 bg-gray-50 rounded"
+                >
+                  <div class="flex items-start space-x-3">
+                    <div
+                      class="w-8 h-8 bg-emerald-500 rounded-lg text-white font-bold flex items-center justify-center text-sm"
+                    >
+                      5
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-800 mb-1">
+                        Calcular Resultado
+                      </h3>
+                      <p class="text-gray-600 text-sm">
+                        Aplique os operadores lógicos
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded"
+                >
+                  <h4 class="font-semibold text-emerald-800 mb-2">
+                    💡 Dica Profissional
+                  </h4>
+                  <p class="text-emerald-700 text-sm">
+                    Sempre verifique seus cálculos testando com valores
+                    conhecidos
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Exemplo Prático Detalhado -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-lg shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+              Exemplo Prático: ¬(p ∧ q)
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div
+                  class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded"
+                >
+                  <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                    Análise Estrutural
+                  </h3>
+                  <div class="space-y-2">
+                    <div
+                      class="flex justify-between items-center p-2 bg-white rounded"
+                    >
+                      <span class="font-medium text-gray-700"
+                        >Proposições:</span
+                      >
+                      <span class="text-emerald-600 font-semibold">p, q</span>
+                    </div>
+                    <div
+                      class="flex justify-between items-center p-2 bg-white rounded"
+                    >
+                      <span class="font-medium text-gray-700">Quantidade:</span>
+                      <span class="text-emerald-600 font-semibold"
+                        >2 proposições</span
+                      >
+                    </div>
+                    <div
+                      class="flex justify-between items-center p-2 bg-white rounded"
+                    >
+                      <span class="font-medium text-gray-700">Linhas:</span>
+                      <span class="text-emerald-600 font-semibold"
+                        >2² = 4 linhas</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    Sequência de Operações:
+                  </h4>
+                  <div class="space-y-2">
+                    <div class="flex items-center space-x-2">
+                      <div
+                        class="w-5 h-5 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xs font-bold"
+                      >
+                        1
+                      </div>
+                      <span class="text-gray-700 text-sm"
+                        >p ∧ q (conjunção)</span
+                      >
+                    </div>
+                    <div class="flex items-center space-x-2">
+                      <div
+                        class="w-5 h-5 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xs font-bold"
+                      >
+                        2
+                      </div>
+                      <span class="text-gray-700 text-sm"
+                        >¬(p ∧ q) (negação)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3
+                  class="text-lg font-semibold text-gray-800 mb-3 text-center"
+                >
+                  Tabela Verdade
+                </h3>
+                <div class="overflow-hidden rounded-lg">
+                  <table class="truth-table w-full">
+                    <thead>
+                      <tr>
+                        <th>p</th>
+                        <th>q</th>
+                        <th>p ∧ q</th>
+                        <th>¬(p ∧ q)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="font-semibold">V</td>
+                        <td class="font-semibold">V</td>
+                        <td
+                          class="bg-emerald-100 text-emerald-800 font-semibold"
+                        >
+                          V
+                        </td>
+                        <td class="bg-red-100 text-red-800 font-semibold">F</td>
+                      </tr>
+                      <tr>
+                        <td class="font-semibold">V</td>
+                        <td class="font-semibold">F</td>
+                        <td class="bg-red-100 text-red-800 font-semibold">F</td>
+                        <td
+                          class="bg-emerald-100 text-emerald-800 font-semibold"
+                        >
+                          V
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="font-semibold">F</td>
+                        <td class="font-semibold">V</td>
+                        <td class="bg-red-100 text-red-800 font-semibold">F</td>
+                        <td
+                          class="bg-emerald-100 text-emerald-800 font-semibold"
+                        >
+                          V
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="font-semibold">F</td>
+                        <td class="font-semibold">F</td>
+                        <td class="bg-red-100 text-red-800 font-semibold">F</td>
+                        <td
+                          class="bg-emerald-100 text-emerald-800 font-semibold"
+                        >
+                          V
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div
+                  class="mt-4 bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded"
+                >
+                  <h4 class="font-semibold text-emerald-800 mb-1">
+                    📊 Interpretação
+                  </h4>
+                  <p class="text-emerald-700 text-sm">
+                    A negação de (p E q) é falsa apenas quando ambas p e q são
+                    verdadeiras simultaneamente.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Leis de De Morgan -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-lg shadow-sm p-8">
+            <div class="text-center mb-6">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                Leis de De Morgan
+              </h2>
+              <p class="text-gray-600">
+                Equivalências fundamentais da lógica proposicional
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div class="bg-gray-50 p-6 rounded-lg border">
+                <div class="text-center mb-4">
+                  <div
+                    class="w-12 h-12 bg-emerald-500 rounded-lg mx-auto mb-3 flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold text-lg">1</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-gray-800">Primeira Lei</h3>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg mb-3 text-center">
+                  <div class="text-xl font-bold text-emerald-600">
+                    ¬(p ∧ q) ≡ ¬p ∨ ¬q
+                  </div>
+                </div>
+
+                <p class="text-gray-700 text-center text-sm italic">
+                  "A negação de uma conjunção é igual à disjunção das negações"
+                </p>
+              </div>
+
+              <div class="bg-gray-50 p-6 rounded-lg border">
+                <div class="text-center mb-4">
+                  <div
+                    class="w-12 h-12 bg-emerald-500 rounded-lg mx-auto mb-3 flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold text-lg">2</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-gray-800">Segunda Lei</h3>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg mb-3 text-center">
+                  <div class="text-xl font-bold text-emerald-600">
+                    ¬(p ∨ q) ≡ ¬p ∧ ¬q
+                  </div>
+                </div>
+
+                <p class="text-gray-700 text-center text-sm italic">
+                  "A negação de uma disjunção é igual à conjunção das negações"
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded"
+            >
+              <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">
+                Exemplo Intuitivo
+              </h3>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    🌧️ Situação Original
+                  </h4>
+                  <p class="text-gray-700 mb-2 text-sm">
+                    "NÃO (está chovendo E está frio)"
+                  </p>
+                  <div class="text-xs text-gray-600 bg-gray-50 p-2 rounded">
+                    Significa: Não é verdade que está chovendo e frio ao mesmo
+                    tempo
+                  </div>
+                </div>
+
+                <div class="bg-white p-4 rounded">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    ⚖️ Aplicando De Morgan
+                  </h4>
+                  <p class="text-gray-700 mb-2 text-sm">
+                    "(NÃO está chovendo) OU (NÃO está frio)"
+                  </p>
+                  <div class="text-xs text-gray-600 bg-gray-50 p-2 rounded">
+                    Significa: Ou não está chovendo, ou não está frio (ou ambos)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: De Morgan em Java -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Implementação em Java
+            </h2>
+
+            <div class="code-block p-8 rounded-3xl mb-8">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-mint-300">
+                  DeMorganExample.java
+                </h3>
+                <div class="flex space-x-2">
+                  <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                  <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                </div>
+              </div>
+              <pre
+                class="text-sm leading-relaxed"
+              ><code><span class="text-blue-300">public class</span> <span class="text-yellow-300">DeMorganExample</span> {
+    <span class="text-blue-300">public static void</span> <span class="text-yellow-300">main</span>(<span class="text-blue-300">String</span>[] args) {
+        <span class="text-green-300">// Variáveis de exemplo</span>
+        <span class="text-blue-300">boolean</span> chovendo = <span class="text-orange-300">true</span>;
+        <span class="text-blue-300">boolean</span> frio = <span class="text-orange-300">false</span>;
+        
+        <span class="text-green-300">// Lei 1: !(p && q) ≡ !p || !q</span>
+        <span class="text-blue-300">boolean</span> original1 = !(chovendo && frio);    <span class="text-green-300">// true</span>
+        <span class="text-blue-300">boolean</span> deMorgan1 = !chovendo || !frio;     <span class="text-green-300">// true</span>
+        
+        <span class="text-green-300">// Lei 2: !(p || q) ≡ !p && !q</span>
+        <span class="text-blue-300">boolean</span> original2 = !(chovendo || frio);    <span class="text-green-300">// false</span>
+        <span class="text-blue-300">boolean</span> deMorgan2 = !chovendo && !frio;     <span class="text-green-300">// false</span>
+        
+        <span class="text-green-300">// Verificação das equivalências</span>
+        System.out.println(<span class="text-red-300">"Lei 1 - Equivalentes: "</span> + (original1 == deMorgan1));
+        System.out.println(<span class="text-red-300">"Lei 2 - Equivalentes: "</span> + (original2 == deMorgan2));
+    }
+}</code></pre>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="highlight-box p-6 rounded-2xl">
+                <h4 class="font-semibold text-mint-800 mb-4">
+                  💻 Saída do Programa
+                </h4>
+                <div
+                  class="bg-sage-800 text-mint-300 p-4 rounded-xl font-mono text-sm"
+                >
+                  <div>Lei 1 - Equivalentes: true</div>
+                  <div>Lei 2 - Equivalentes: true</div>
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-2xl">
+                <h4 class="font-semibold text-sage-800 mb-4">
+                  🎯 Pontos-chave
+                </h4>
+                <ul class="space-y-2 text-sage-700">
+                  <li class="flex items-start space-x-2">
+                    <span class="text-mint-500 mt-1">•</span>
+                    <span>As expressões são logicamente equivalentes</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-mint-500 mt-1">•</span>
+                    <span>Útil para simplificar condições complexas</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-mint-500 mt-1">•</span>
+                    <span>Melhora legibilidade do código</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Simulador Interativo -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <div class="text-center mb-8">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-forest-600 rounded-2xl mx-auto mb-4 flex items-center justify-center animate-bounce-subtle"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  ></path>
+                </svg>
+              </div>
+              <h2 class="text-3xl font-bold text-sage-800 mb-4">
+                Simulador de Tabelas Verdade
+              </h2>
+              <p class="text-sage-600">
+                Experimente diferentes expressões lógicas em tempo real
+              </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div
+                  class="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded"
+                >
+                  <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    🎮 Controles Interativos
+                  </h3>
+
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-gray-700 font-medium mb-2"
+                        >Valor de p:</label
+                      >
+                      <div class="flex space-x-4">
+                        <button
+                          onclick="setP(true)"
+                          id="pTrue"
+                          class="px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium transition-all duration-300 hover:bg-emerald-600"
+                        >
+                          Verdadeiro
+                        </button>
+                        <button
+                          onclick="setP(false)"
+                          id="pFalse"
+                          class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-medium transition-all duration-300 hover:bg-gray-400"
+                        >
+                          Falso
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-gray-700 font-medium mb-2"
+                        >Valor de q:</label
+                      >
+                      <div class="flex space-x-4">
+                        <button
+                          onclick="setQ(true)"
+                          id="qTrue"
+                          class="px-4 py-2 bg-emerald-500 text-white rounded-lg font-medium transition-all duration-300 hover:bg-emerald-600"
+                        >
+                          Verdadeiro
+                        </button>
+                        <button
+                          onclick="setQ(false)"
+                          id="qFalse"
+                          class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-medium transition-all duration-300 hover:bg-gray-400"
+                        >
+                          Falso
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-gray-700 font-medium mb-2"
+                        >Expressão:</label
+                      >
+                      <select
+                        id="expressionSelect"
+                        onchange="updateExpression()"
+                        class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none font-mono"
+                      >
+                        <option value="p && q">p ∧ q (E)</option>
+                        <option value="p || q">p ∨ q (OU)</option>
+                        <option value="!p">¬p (NÃO p)</option>
+                        <option value="!(p && q)">¬(p ∧ q)</option>
+                        <option value="!(p || q)">¬(p ∨ q)</option>
+                        <option value="!p || !q">¬p ∨ ¬q</option>
+                        <option value="!p && !q">¬p ∧ ¬q</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-gray-50 p-6 rounded">
+                  <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    📊 Resultado em Tempo Real
+                  </h3>
+
+                  <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="bg-white p-4 rounded text-center border">
+                        <div class="text-sm text-gray-600 mb-1">p</div>
+                        <div
+                          id="pValue"
+                          class="text-2xl font-bold text-emerald-600"
+                        >
+                          V
+                        </div>
+                      </div>
+                      <div class="bg-white p-4 rounded text-center border">
+                        <div class="text-sm text-gray-600 mb-1">q</div>
+                        <div
+                          id="qValue"
+                          class="text-2xl font-bold text-emerald-600"
+                        >
+                          V
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      class="bg-white p-6 rounded text-center border-2 border-emerald-200"
+                    >
+                      <div class="text-sm text-gray-600 mb-2">Expressão:</div>
+                      <div
+                        id="currentExpression"
+                        class="text-lg font-mono text-gray-800 mb-3"
+                      >
+                        p ∧ q
+                      </div>
+                      <div class="text-sm text-gray-600 mb-1">Resultado:</div>
+                      <div
+                        id="result"
+                        class="text-4xl font-bold text-emerald-600"
+                      >
+                        V
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded"
+                >
+                  <h4 class="font-semibold text-gray-800 mb-3">
+                    💡 Dica Interativa
+                  </h4>
+                  <p id="simulatorTip" class="text-gray-700 text-sm">
+                    Experimente diferentes combinações para ver como os
+                    operadores lógicos funcionam!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded"
+            >
+              <h4 class="font-semibold text-gray-800 mb-4 text-center">
+                🎯 Desafio: Teste as Leis de De Morgan
+              </h4>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-4 rounded border">
+                  <h5 class="font-medium text-gray-800 mb-2">
+                    1. Compare ¬(p ∧ q) com ¬p ∨ ¬q
+                  </h5>
+                  <p class="text-gray-600 text-sm">
+                    Teste diferentes valores e observe que sempre dão o mesmo
+                    resultado!
+                  </p>
+                </div>
+                <div class="bg-white p-4 rounded border">
+                  <h5 class="font-medium text-gray-800 mb-2">
+                    2. Compare ¬(p ∨ q) com ¬p ∧ ¬q
+                  </h5>
+                  <p class="text-gray-600 text-sm">
+                    Verifique a segunda lei de De Morgan na prática!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Precedência de Operadores -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Precedência de Operadores
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div>
+                <h3 class="text-xl font-semibold text-sage-800 mb-6">
+                  Hierarquia de Precedência
+                </h3>
+                <div class="space-y-4">
+                  <div
+                    class="flex items-center p-6 bg-red-50 rounded border-l-4 border-red-500"
+                  >
+                    <div
+                      class="w-12 h-12 bg-red-500 text-white rounded flex items-center justify-center font-bold text-lg mr-6"
+                    >
+                      1
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-gray-800 text-lg">¬ (NÃO)</h4>
+                      <p class="text-gray-600 text-sm">
+                        Maior precedência - executado primeiro
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex items-center p-6 bg-yellow-50 rounded border-l-4 border-yellow-500"
+                  >
+                    <div
+                      class="w-12 h-12 bg-yellow-500 text-white rounded flex items-center justify-center font-bold text-lg mr-6"
+                    >
+                      2
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-gray-800 text-lg">∧ (E)</h4>
+                      <p class="text-gray-600 text-sm">
+                        Precedência intermediária
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex items-center p-6 bg-emerald-50 rounded border-l-4 border-emerald-500"
+                  >
+                    <div
+                      class="w-12 h-12 bg-emerald-500 text-white rounded flex items-center justify-center font-bold text-lg mr-6"
+                    >
+                      3
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-gray-800 text-lg">∨ (OU)</h4>
+                      <p class="text-gray-600 text-sm">
+                        Menor precedência - executado por último
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-semibold text-sage-800 mb-6">
+                  Exemplo Prático
+                </h3>
+                <div class="bg-sage-50 p-6 rounded-2xl mb-6">
+                  <h4 class="font-semibold text-sage-800 mb-4">
+                    Expressão:
+                    <span class="text-mint-600 text-xl">¬p ∧ q ∨ r</span>
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div
+                      class="flex items-center space-x-4 p-4 bg-white rounded-xl"
+                    >
+                      <div
+                        class="w-8 h-8 bg-red-500 text-white rounded-lg flex items-center justify-center font-bold"
+                      >
+                        1
+                      </div>
+                      <span class="text-sage-700"
+                        ><strong>¬p</strong> (negação primeiro)</span
+                      >
+                    </div>
+
+                    <div
+                      class="flex items-center space-x-4 p-4 bg-white rounded-xl"
+                    >
+                      <div
+                        class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center font-bold"
+                      >
+                        2
+                      </div>
+                      <span class="text-sage-700"
+                        ><strong>(¬p) ∧ q</strong> (conjunção)</span
+                      >
+                    </div>
+
+                    <div
+                      class="flex items-center space-x-4 p-4 bg-white rounded-xl"
+                    >
+                      <div
+                        class="w-8 h-8 bg-emerald-500 text-white rounded-lg flex items-center justify-center font-bold"
+                      >
+                        3
+                      </div>
+                      <span class="text-sage-700"
+                        ><strong>((¬p) ∧ q) ∨ r</strong> (disjunção)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="highlight-box p-6 rounded-2xl">
+                  <h4 class="font-semibold text-mint-800 mb-2">
+                    🎯 Resultado Final
+                  </h4>
+                  <div class="text-center">
+                    <span class="text-2xl font-bold text-mint-600"
+                      >((¬p) ∧ q) ∨ r</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Atividade Interativa 1 -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Atividade Prática 1
+            </h2>
+
+            <div class="bg-mint-50 p-8 rounded-3xl">
+              <h3 class="text-xl font-semibold text-mint-800 mb-6">
+                Complete a Tabela Verdade: p ∨ ¬q
+              </h3>
+
+              <div class="overflow-hidden rounded-2xl mb-6">
+                <table class="truth-table w-full max-w-2xl mx-auto">
+                  <thead>
+                    <tr>
+                      <th>p</th>
+                      <th>q</th>
+                      <th>¬q</th>
+                      <th>p ∨ ¬q</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="font-semibold">V</td>
+                      <td class="font-semibold">V</td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="F"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="V"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold">V</td>
+                      <td class="font-semibold">F</td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="V"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="V"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold">F</td>
+                      <td class="font-semibold">V</td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="F"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="F"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold">F</td>
+                      <td class="font-semibold">F</td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="V"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                      <td class="bg-sage-100">
+                        <select
+                          class="answer-select bg-transparent border-none text-center font-semibold"
+                          data-correct="V"
+                        >
+                          <option value="">?</option>
+                          <option value="V">V</option>
+                          <option value="F">F</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="text-center">
+                <button
+                  onclick="checkActivity1()"
+                  class="btn-primary text-white px-8 py-3 rounded-xl font-semibold"
+                >
+                  Verificar Respostas
+                </button>
+              </div>
+
+              <div
+                id="activity1Result"
+                class="hidden mt-6 p-6 rounded-2xl"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Atividade De Morgan -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Atividade Prática 2
+            </h2>
+
+            <div class="bg-sage-50 p-8 rounded-3xl">
+              <h3 class="text-xl font-semibold text-sage-800 mb-6">
+                Aplique as Leis de De Morgan
+              </h3>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-6">
+                  <div class="bg-white p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-semibold text-sage-800"
+                        >1. ¬(p ∧ q) =</span
+                      >
+                      <input
+                        type="text"
+                        class="border-2 border-sage-200 rounded-lg px-4 py-2 w-32 text-center font-semibold focus:border-mint-500 focus:outline-none"
+                        placeholder="Resposta"
+                        id="deMorgan1"
+                        data-correct="¬p ∨ ¬q"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-semibold text-sage-800"
+                        >2. ¬(p ∨ q) =</span
+                      >
+                      <input
+                        type="text"
+                        class="border-2 border-sage-200 rounded-lg px-4 py-2 w-32 text-center font-semibold focus:border-mint-500 focus:outline-none"
+                        placeholder="Resposta"
+                        id="deMorgan2"
+                        data-correct="¬p ∧ ¬q"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-6">
+                  <div class="bg-white p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-semibold text-sage-800"
+                        >3. ¬(¬p ∧ q) =</span
+                      >
+                      <input
+                        type="text"
+                        class="border-2 border-sage-200 rounded-lg px-4 py-2 w-32 text-center font-semibold focus:border-mint-500 focus:outline-none"
+                        placeholder="Resposta"
+                        id="deMorgan3"
+                        data-correct="p ∨ ¬q"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-semibold text-sage-800"
+                        >4. ¬(p ∨ ¬q) =</span
+                      >
+                      <input
+                        type="text"
+                        class="border-2 border-sage-200 rounded-lg px-4 py-2 w-32 text-center font-semibold focus:border-mint-500 focus:outline-none"
+                        placeholder="Resposta"
+                        id="deMorgan4"
+                        data-correct="¬p ∧ q"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center mt-8">
+                <button
+                  onclick="checkDeMorgan()"
+                  class="btn-primary text-white px-8 py-3 rounded-xl font-semibold"
+                >
+                  Verificar Respostas
+                </button>
+              </div>
+
+              <div
+                id="deMorganResult"
+                class="hidden mt-6 p-6 rounded-2xl"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: Sistema de Acesso -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Projeto Prático: Sistema de Acesso
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div>
+                <div class="code-block p-6 rounded-2xl mb-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-mint-300">
+                      SistemaAcesso.java
+                    </h3>
+                    <div class="flex space-x-2">
+                      <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                      <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                      <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                    </div>
+                  </div>
+                  <pre
+                    class="text-sm leading-relaxed"
+                  ><code><span class="text-blue-300">public class</span> <span class="text-yellow-300">SistemaAcesso</span> {
+    <span class="text-blue-300">public static void</span> <span class="text-yellow-300">main</span>(<span class="text-blue-300">String</span>[] args) {
+        <span class="text-blue-300">boolean</span> usuarioValido = <span class="text-orange-300">true</span>;
+        <span class="text-blue-300">boolean</span> senhaCorreta = <span class="text-orange-300">false</span>;
+        <span class="text-blue-300">boolean</span> sistemaAtivo = <span class="text-orange-300">true</span>;
+        
+        <span class="text-green-300">// Complete a condição:</span>
+        <span class="text-blue-300">boolean</span> podeAcessar = <span class="bg-yellow-400 text-black px-2 rounded">___</span>;
+        
+        <span class="text-blue-300">if</span> (podeAcessar) {
+            System.out.println(<span class="text-red-300">"✅ Acesso permitido"</span>);
+        } <span class="text-blue-300">else</span> {
+            System.out.println(<span class="text-red-300">"❌ Acesso negado"</span>);
+        }
+    }
+}</code></pre>
+                </div>
+              </div>
+
+              <div>
+                <div class="highlight-box p-6 rounded-2xl mb-6">
+                  <h4 class="font-semibold text-mint-800 mb-4">
+                    🤔 Análise do Problema
+                  </h4>
+                  <p class="text-mint-700 mb-4">
+                    Para permitir acesso, todas as condições devem ser
+                    verdadeiras:
+                  </p>
+                  <ul class="space-y-2 text-mint-600">
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-mint-500 rounded-full"></span>
+                      <span>Usuário deve ser válido</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-mint-500 rounded-full"></span>
+                      <span>Senha deve estar correta</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-mint-500 rounded-full"></span>
+                      <span>Sistema deve estar ativo</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-sage-50 p-6 rounded-2xl">
+                  <h4 class="font-semibold text-sage-800 mb-4">💡 Dica</h4>
+                  <p class="text-sage-700 mb-4">
+                    Qual operador lógico garante que TODAS as condições sejam
+                    verdadeiras?
+                  </p>
+
+                  <button
+                    onclick="showAccessSolution()"
+                    class="btn-primary text-white px-6 py-2 rounded-lg"
+                  >
+                    Ver Solução
+                  </button>
+
+                  <div
+                    id="accessSolution"
+                    class="hidden mt-4 p-4 bg-mint-100 rounded-xl"
+                  >
+                    <h5 class="font-semibold text-mint-800 mb-2">
+                      ✅ Solução:
+                    </h5>
+                    <div class="code-block p-3 rounded text-sm">
+                      <pre><span class="text-blue-300">boolean</span> podeAcessar = 
+        usuarioValido && senhaCorreta && 
+        sistemaAtivo;</pre>
+                    </div>
+                    <p class="mt-2 text-mint-700 text-sm">
+                      O operador && (E) garante que todas as três condições
+                      sejam verdadeiras!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 10: Sistema de Votação -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Projeto Avançado: Sistema de Votação
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div>
+                <div class="code-block p-6 rounded-2xl">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-mint-300">
+                      ValidacaoIdade.java
+                    </h3>
+                    <div class="flex space-x-2">
+                      <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                      <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                      <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                    </div>
+                  </div>
+                  <pre
+                    class="text-sm leading-relaxed"
+                  ><code><span class="text-blue-300">import</span> java.util.Scanner;
+
+<span class="text-blue-300">public class</span> <span class="text-yellow-300">ValidacaoIdade</span> {
+    <span class="text-blue-300">public static void</span> <span class="text-yellow-300">main</span>(<span class="text-blue-300">String</span>[] args) {
+        Scanner scanner = <span class="text-blue-300">new</span> Scanner(System.in);
+        
+        System.out.print(<span class="text-red-300">"Digite sua idade: "</span>);
+        <span class="text-blue-300">int</span> idade = scanner.nextInt();
+        
+        <span class="text-green-300">// Regras:</span>
+        <span class="text-green-300">// Pode votar: idade >= 16</span>
+        <span class="text-green-300">// Voto obrigatório: 18 <= idade <= 70</span>
+        
+        <span class="text-blue-300">boolean</span> podeVotar = <span class="bg-yellow-400 text-black px-2 rounded">_______</span>;
+        <span class="text-blue-300">boolean</span> votoObrigatorio = <span class="bg-yellow-400 text-black px-2 rounded">_______</span>;
+        
+        <span class="text-blue-300">if</span> (podeVotar) {
+            <span class="text-blue-300">if</span> (votoObrigatorio) {
+                System.out.println(<span class="text-red-300">"🗳️ Voto obrigatório"</span>);
+            } <span class="text-blue-300">else</span> {
+                System.out.println(<span class="text-red-300">"📝 Voto facultativo"</span>);
+            }
+        } <span class="text-blue-300">else</span> {
+            System.out.println(<span class="text-red-300">"❌ Não pode votar"</span>);
+        }
+    }
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="highlight-box p-6 rounded-2xl">
+                  <h4 class="font-semibold text-mint-800 mb-4">
+                    📊 Regras Eleitorais
+                  </h4>
+                  <div class="space-y-3">
+                    <div
+                      class="flex items-center space-x-3 p-3 bg-white rounded-lg"
+                    >
+                      <div
+                        class="w-8 h-8 bg-mint-500 text-white rounded-lg flex items-center justify-center font-bold text-sm"
+                      >
+                        16+
+                      </div>
+                      <span class="text-sage-700"
+                        >Pode votar (facultativo)</span
+                      >
+                    </div>
+                    <div
+                      class="flex items-center space-x-3 p-3 bg-white rounded-lg"
+                    >
+                      <div
+                        class="w-8 h-8 bg-sage-500 text-white rounded-lg flex items-center justify-center font-bold text-sm"
+                      >
+                        18-70
+                      </div>
+                      <span class="text-sage-700">Voto obrigatório</span>
+                    </div>
+                    <div
+                      class="flex items-center space-x-3 p-3 bg-white rounded-lg"
+                    >
+                      <div
+                        class="w-8 h-8 bg-mint-500 text-white rounded-lg flex items-center justify-center font-bold text-sm"
+                      >
+                        70+
+                      </div>
+                      <span class="text-sage-700"
+                        >Pode votar (facultativo)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-sage-50 p-6 rounded-2xl">
+                  <h4 class="font-semibold text-sage-800 mb-4">🎯 Desafio</h4>
+                  <p class="text-sage-700 mb-4">
+                    Complete as expressões lógicas para implementar as regras
+                    eleitorais brasileiras.
+                  </p>
+
+                  <button
+                    onclick="showVoteSolution()"
+                    class="btn-primary text-white px-6 py-2 rounded-lg"
+                  >
+                    Ver Solução
+                  </button>
+
+                  <div
+                    id="voteSolution"
+                    class="hidden mt-4 p-4 bg-mint-100 rounded-xl"
+                  >
+                    <h5 class="font-semibold text-mint-800 mb-2">
+                      ✅ Solução:
+                    </h5>
+                    <div class="code-block p-3 rounded text-sm">
+                      <pre><span class="text-blue-300">boolean</span> podeVotar = idade >= 16;
+<span class="text-blue-300">boolean</span> votoObrigatorio = 
+            idade >= 18 && idade <= 70;</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 11: Exercícios Avançados -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <h2 class="text-3xl font-bold text-sage-800 mb-8 text-center">
+              Exercícios de Consolidação
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="highlight-box p-6 rounded-2xl">
+                  <h3 class="font-semibold text-mint-800 mb-4">
+                    📊 Exercício 1: Tabelas Especiais
+                  </h3>
+                  <p class="text-mint-700 mb-4">
+                    Construa e analise as tabelas verdade:
+                  </p>
+                  <ul class="space-y-2 text-mint-600">
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-mint-500 rounded-full"></span>
+                      <span><strong>a)</strong> p ∧ ¬p (contradição)</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-mint-500 rounded-full"></span>
+                      <span><strong>b)</strong> p ∨ ¬p (tautologia)</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-mint-500 rounded-full"></span>
+                      <span><strong>c)</strong> ¬(p ∧ q) ∨ r</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-sage-50 p-6 rounded-2xl">
+                  <h3 class="font-semibold text-sage-800 mb-4">
+                    ⚖️ Exercício 2: Equivalências
+                  </h3>
+                  <p class="text-sage-700 mb-4">
+                    Prove usando tabelas verdade:
+                  </p>
+                  <ul class="space-y-2 text-sage-600">
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-sage-500 rounded-full"></span>
+                      <span><strong>a)</strong> ¬(p ∨ q) ≡ ¬p ∧ ¬q</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                      <span class="w-2 h-2 bg-sage-500 rounded-full"></span>
+                      <span
+                        ><strong>b)</strong> p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧
+                        r)</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="law-card p-6 rounded-2xl">
+                  <h3 class="font-semibold text-sage-800 mb-4">
+                    💼 Exercício 3: Casos Reais
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl">
+                      <h4 class="font-semibold text-sage-800 mb-2">
+                        Sistema de Biblioteca
+                      </h4>
+                      <p class="text-sage-600 text-sm mb-2">
+                        Livro pode ser emprestado se:
+                      </p>
+                      <p class="text-sage-700 text-sm">
+                        disponível ∧ ¬temMultas
+                      </p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl">
+                      <h4 class="font-semibold text-sage-800 mb-2">
+                        Sistema de Notas
+                      </h4>
+                      <p class="text-sage-600 text-sm mb-2">
+                        Aluno aprovado se:
+                      </p>
+                      <p class="text-sage-700 text-sm">
+                        média ≥ 7 ∨ (média ≥ 5 ∧ fezRecuperação)
+                      </p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl">
+                      <h4 class="font-semibold text-sage-800 mb-2">
+                        Sistema de Segurança
+                      </h4>
+                      <p class="text-sage-600 text-sm mb-2">
+                        Acesso negado se:
+                      </p>
+                      <p class="text-sage-700 text-sm">
+                        ¬usuárioVálido ∨ ¬senhaCorreta ∨ ¬sistemaAtivo
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="highlight-box p-6 rounded-2xl">
+                  <h4 class="font-semibold text-mint-800 mb-2">
+                    🎯 Metodologia de Resolução
+                  </h4>
+                  <ol class="space-y-1 text-mint-700 text-sm">
+                    <li>1. Identifique as proposições</li>
+                    <li>2. Determine as operações lógicas</li>
+                    <li>3. Construa a tabela sistematicamente</li>
+                    <li>4. Verifique os resultados</li>
+                    <li>5. Interprete o significado prático</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 12: Resumo e Próximos Passos -->
+      <div class="slide">
+        <div class="max-w-6xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-8 interactive-card">
+            <div class="text-center mb-4">
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-mint-500 to-mint-600 rounded-2xl mx-auto mb-2 flex items-center justify-center"
+              >
+                <svg
+                  class="w-18 h-18 text-white"
+                  fill="none"
+                  stroke="green"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h2 class="text-3xl font-bold text-sage-800 mb-4">
+                Missão Cumprida!
+              </h2>
+              <p class="text-sage-600">
+                Você dominou os fundamentos da lógica proposicional, tabelas
+                verdade e leis de De Morgan.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div>
+                <h3 class="text-xl font-semibold text-sage-800 mb-6">
+                  ✅ Competências Desenvolvidas
+                </h3>
+                <div class="space-y-3 stagger-animation">
+                  <div
+                    class="flex items-center space-x-3 p-4 bg-gradient-to-r from-emerald-50 to-mint-50 rounded-xl hover:from-emerald-100 hover:to-mint-100 transition-all duration-300 transform hover:scale-105"
+                  >
+                    <div
+                      class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-xl flex items-center justify-center shadow-lg animate-bounce-subtle"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span class="text-sage-700 font-medium"
+                      >Construção sistemática de tabelas verdade</span
+                    >
+                  </div>
+
+                  <div
+                    class="flex items-center space-x-3 p-4 bg-gradient-to-r from-emerald-50 to-mint-50 rounded-xl hover:from-emerald-100 hover:to-mint-100 transition-all duration-300 transform hover:scale-105"
+                  >
+                    <div
+                      class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-xl flex items-center justify-center shadow-lg animate-bounce-subtle"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span class="text-sage-700 font-medium"
+                      >Aplicação das Leis de De Morgan</span
+                    >
+                  </div>
+
+                  <div
+                    class="flex items-center space-x-3 p-4 bg-gradient-to-r from-emerald-50 to-mint-50 rounded-xl hover:from-emerald-100 hover:to-mint-100 transition-all duration-300 transform hover:scale-105"
+                  >
+                    <div
+                      class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-xl flex items-center justify-center shadow-lg animate-bounce-subtle"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span class="text-sage-700 font-medium"
+                      >Precedência de operadores lógicos</span
+                    >
+                  </div>
+
+                  <div
+                    class="flex items-center space-x-3 p-4 bg-gradient-to-r from-emerald-50 to-mint-50 rounded-xl hover:from-emerald-100 hover:to-mint-100 transition-all duration-300 transform hover:scale-105"
+                  >
+                    <div
+                      class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-xl flex items-center justify-center shadow-lg animate-bounce-subtle"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span class="text-sage-700 font-medium"
+                      >Implementação prática em Java</span
+                    >
+                  </div>
+
+                  <div
+                    class="flex items-center space-x-3 p-4 bg-gradient-to-r from-emerald-50 to-mint-50 rounded-xl hover:from-emerald-100 hover:to-mint-100 transition-all duration-300 transform hover:scale-105"
+                  >
+                    <div
+                      class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-xl flex items-center justify-center shadow-lg animate-bounce-subtle"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span class="text-sage-700 font-medium"
+                      >Resolução de problemas reais</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-semibold text-sage-800 mb-6">
+                  🎯 Conceitos-chave
+                </h3>
+                <div class="space-y-4">
+                  <div class="law-card p-4 rounded-2xl">
+                    <h4 class="font-semibold text-sage-800 mb-2">
+                      Tabelas Verdade
+                    </h4>
+                    <p class="text-sage-600 text-sm">
+                      2ⁿ linhas para n proposições
+                    </p>
+                  </div>
+
+                  <div class="law-card p-4 rounded-2xl">
+                    <h4 class="font-semibold text-sage-800 mb-2">
+                      Leis de De Morgan
+                    </h4>
+                    <p class="text-sage-600 text-sm">¬(p ∧ q) ≡ ¬p ∨ ¬q</p>
+                    <p class="text-sage-600 text-sm">¬(p ∨ q) ≡ ¬p ∧ ¬q</p>
+                  </div>
+
+                  <div class="law-card p-4 rounded-2xl">
+                    <h4 class="font-semibold text-sage-800 mb-2">
+                      Precedência
+                    </h4>
+                    <p class="text-sage-600 text-sm">¬ → ∧ → ∨</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="highlight-box p-8 rounded-3xl text-center">
+              <h3 class="text-2xl font-bold text-mint-800 mb-4">
+                🚀 Próxima Jornada
+              </h3>
+              <p class="text-red-700 text-lg mb-6">Avaliação Parcial - 19/08</p>
+              <div class="flex justify-center space-x-4">
+                <div class="bg-white p-4 rounded-xl">
+                  <h4 class="font-semibold text-sage-800 mb-1">Proposições</h4>
+                  <p class="text-sage-600 text-sm">Simples e compostas</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl">
+                  <h4 class="font-semibold text-sage-800 mb-1">
+                    Operadores Lógicos
+                  </h4>
+                  <p class="text-sage-600 text-sm">
+                    Conjunção (E), disjunção (OU), negação (NÃO)
+                  </p>
+                </div>
+                <div class="bg-white p-4 rounded-xl">
+                  <h4 class="font-semibold text-sage-800 mb-1">
+                    Tabelas verdade
+                  </h4>
+                  <p class="text-sage-600 text-sm">
+                    Construção e interpretação
+                  </p>
+                </div>
+                <div class="bg-white p-4 rounded-xl">
+                  <h4 class="font-semibold text-sage-800 mb-1">
+                    Equivalências lógicas
+                  </h4>
+                  <p class="text-sage-600 text-sm">Leis de De Morgan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
